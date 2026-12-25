@@ -1,0 +1,56 @@
+---
+import { PROJECTS, SITE } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section class="hero grain grain--live" aria-labelledby="hero-title">
+  <div class="container hero-inner">
+
+    <div class="hero-meta mono">
+      <p>Solutions for as little as zero</p>
+      <p class="hero-meta-right">Ø = zero <span class="meta-slash" aria-hidden="true">/</span> read: <strong>Zeroless</strong></p>
+      <span class="regmark regmark--l" aria-hidden="true"></span>
+      <span class="regmark regmark--r" aria-hidden="true"></span>
+    </div>
+
+    <div class="hero-stage">
+      <span class="hero-ghost" aria-hidden="true"></span>
+      <div class="hero-lockup">
+        <h1 id="hero-title" class="hero-title">
+          <img
+            class="hero-wordmark"
+            src="/assets/wordmark.png"
+            width="711"
+            height="213"
+            alt="Øless — 0less"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </h1>
+        <span class="hero-blade" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <p class="hero-tagline"><span class="tag-em">Zero or less</span> is what you should spend for solutions.</p>
+    <p class="hero-sub">0less builds solutions with one rule: the cost should be less, or even zero. Less ceremony, fewer moving parts, nothing wasted.</p>
+
+    <div class="hero-actions">
+      <a class="btn btn--solid" href="#work">See the work<Icon name="down" size={14} /></a>
+      <a class="btn btn--ghost" href={SITE.github} target="_blank" rel="noopener">GitHub<Icon name="up-right" size={14} /><span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
+
+    <div class="hero-foot mono">
+      <ul class="hero-index" aria-label="Projects on this page">
+        {
+          PROJECTS.map((project) => (
+            <li>
+              <a href={`#${project.id}`}><span class="idx">{project.number}</span>{project.name}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="scroll-cue" href="#work">Scroll<span class="scroll-line" aria-hidden="true"></span></a>
+    </div>
+
+  </div>
+</section>

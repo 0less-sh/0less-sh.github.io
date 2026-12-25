@@ -1,0 +1,19 @@
+---
+import { SITE } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<header class="site-header">
+  <div class="header-inner container">
+    <a class="brand" href="#top" aria-label="0less — back to top">
+      <img src="/assets/wordmark.png" width="711" height="213" alt="" />
+      <span class="brand-tag mono" aria-hidden="true"><span class="brand-tag-slash"></span>0less-sh</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#work" data-nav="work"><span class="nav-num mono" aria-hidden="true">01</span>Work</a>
+      <a href="#manifesto" data-nav="manifesto"><span class="nav-num mono" aria-hidden="true">02</span>Zero or less</a>
+      <a class="nav-ext" href={SITE.github} target="_blank" rel="noopener">GitHub<Icon name="up-right" size={12} /><span class="sr-only"> (opens in a new tab)</span></a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,47 @@
+---
+import { SITE } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<footer class="site-footer grain grain--live" aria-labelledby="footer-title">
+  <div class="container">
+
+    <div class="footer-top">
+      <div class="footer-main">
+        <p class="kicker mono kicker--light"><span class="kicker-num">04</span><span class="kicker-slash" aria-hidden="true"></span>Colophon</p>
+        <h2 id="footer-title" class="footer-title"><span class="tag-em">Zero or less</span> is what you should spend for solutions.</h2>
+        <p class="footer-colophon">Read as <strong>Zeroless</strong>. 0less builds solutions for as little as zero — in cost, in ceremony, in moving parts. Set in Inter Tight and JetBrains Mono, inked in forest green <span class="mono">#47704C</span>.</p>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <p class="footer-col-title mono">Elsewhere</p>
+          <ul>
+            <li><a class="link-arrow mono" href={SITE.github} target="_blank" rel="noopener">GitHub org<Icon name="up-right" size={12} /><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a class="link-arrow mono" href={SITE.sponsors} target="_blank" rel="noopener">Sponsors<Icon name="up-right" size={12} /><span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a class="link-arrow mono" href={SITE.donate} target="_blank" rel="noopener">Donate<Icon name="up-right" size={12} /><span class="sr-only"> (opens in a new tab)</span></a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title mono">Index</p>
+          <ul>
+            <li><a class="link-plain mono" href="#work">Work</a></li>
+            <li><a class="link-plain mono" href="#manifesto">Zero or less</a></li>
+            <li><a class="link-plain mono" href="#top">Back to top<Icon name="up" size={12} /></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-lockup" aria-hidden="true">
+      <img src="/assets/wordmark.png" width="711" height="213" alt="" decoding="async" />
+    </div>
+
+    <div class="footer-bottom mono">
+      <p>© 2026 0less</p>
+      <p class="footer-signoff">Spend zero or less.</p>
+      <p class="footer-edition">Sheet 01 <span aria-hidden="true">/</span> 0less-sh.github.io</p>
+    </div>
+
+  </div>
+</footer>

@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<BaseLayout
+  title="Page not found — 0less"
+  description="That page is not on the 0less sheet. Head back to 0less — zero or less is what you should spend for solutions."
+  canonical={null}
+  noindex
+>
+  <main class="notfound grain grain--live" id="main">
+    <div class="container notfound-inner">
+      <a class="notfound-brand" href="/" aria-label="0less — back to home">
+        <img src="/assets/wordmark.png" width="711" height="213" alt="" />
+      </a>
+
+      <p class="kicker mono kicker--light"><span class="kicker-num">404</span><span class="kicker-slash" aria-hidden="true"></span>Page not found</p>
+      <h1 class="notfound-title">Nothing here.<br /><em>Spend zero, go home.</em></h1>
+      <p class="notfound-text">This page is not on the sheet. It may have moved, or it never shipped. Either way, there is nothing to pay for here.</p>
+      <a class="btn btn--solid notfound-btn" href="/">Back to 0less<Icon name="up-right" size={14} /></a>
+    </div>
+
+    <div class="container notfound-foot mono">
+      <p>© 2026 0less</p>
+      <p>Spend zero or less.</p>
+    </div>
+  </main>
+</BaseLayout>

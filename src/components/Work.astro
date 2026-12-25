@@ -1,0 +1,56 @@
+---
+import { PROJECTS, SITE } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section class="work grain" id="work" aria-labelledby="work-title">
+  <div class="container">
+
+    <div class="section-top">
+      <p class="kicker mono"><span class="kicker-num">01</span><span class="kicker-slash" aria-hidden="true"></span>Work</p>
+      <p class="section-note mono">Three projects <span aria-hidden="true">/</span> zero excess</p>
+    </div>
+
+    <div class="work-head">
+      <h2 id="work-title" class="display">Built for<br />zero or less.</h2>
+      <p class="work-lead">Three projects, one starting point: what is the least a problem actually needs? Less cost, less ceremony, fewer moving parts, nothing wasted.</p>
+    </div>
+
+    <div class="work-list">
+      {
+        PROJECTS.map((project) => (
+          <article class="work-row" id={project.id} aria-labelledby={`work-${project.id}`}>
+            <div class="work-num mono" aria-hidden="true">{project.number}</div>
+
+            <div class="work-id">
+              <h3 id={`work-${project.id}`} class="work-name">{project.name}</h3>
+              <p class="work-pitch">{project.pitch}</p>
+            </div>
+
+            <div class="work-info">
+              <p class="work-desc">{project.desc}</p>
+              <p class="work-line">{project.line}</p>
+              <ul class="work-tags mono" aria-label={`${project.name} facts`}>
+                {project.tags.map((tag) => <li>{tag}</li>)}
+              </ul>
+            </div>
+
+            <div class="work-links">
+              {project.links.map((link) => (
+                <a class="link-arrow mono" href={link.href} target="_blank" rel="noopener">
+                  {link.label}<Icon name="up-right" size={12} /><span class="sr-only">{link.sr} (opens in a new tab)</span>
+                </a>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="work-outro">
+      <p class="work-outro-text">Every project starts with the same question: what can we leave out? More in the org on GitHub.</p>
+      <a class="link-arrow link-arrow--big mono" href={SITE.github} target="_blank" rel="noopener">github.com/0less-sh<Icon name="up-right" size={14} /><span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
+
+  </div>
+</section>

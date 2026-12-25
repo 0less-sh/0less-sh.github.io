@@ -1,6 +1,7 @@
 /* ==========================================================================
    0less — 0less-sh.github.io
    A risograph launch sheet in forest green, paper white and deep ink green.
+   Built with Astro (static output), bundled with Vite; vanilla CSS, no runtime deps.
    ========================================================================== */
 
 /* ---------- Fonts (self-hosted, SIL Open Font License 1.1) ---------- */
@@ -9,21 +10,21 @@
   font-style: normal;
   font-weight: 400 900;
   font-display: swap;
-  src: url("assets/fonts/inter-tight-latin-var.woff2") format("woff2");
+  src: url("/assets/fonts/inter-tight-latin-var.woff2") format("woff2");
 }
 @font-face {
   font-family: "Inter Tight";
   font-style: italic;
   font-weight: 400 900;
   font-display: swap;
-  src: url("assets/fonts/inter-tight-italic-latin-var.woff2") format("woff2");
+  src: url("/assets/fonts/inter-tight-italic-latin-var.woff2") format("woff2");
 }
 @font-face {
   font-family: "JetBrains Mono";
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url("assets/fonts/jetbrains-mono-latin-var.woff2") format("woff2");
+  src: url("/assets/fonts/jetbrains-mono-latin-var.woff2") format("woff2");
 }
 
 /* ---------- Tokens ---------- */
@@ -50,8 +51,8 @@
   --focus: #ffffff;
   --rule: rgba(255, 255, 255, 0.28);
 
-  --grain-light: url("assets/grain-light.png");
-  --grain-paper: url("assets/grain-paper.png");
+  --grain-light: url("/assets/grain-light.png");
+  --grain-paper: url("/assets/grain-paper.png");
 }
 
 /* ---------- Reset / base ---------- */
@@ -497,8 +498,8 @@ html:not(.js) .meter-stops {
   aspect-ratio: 248 / 213;
   background: currentColor;
   color: rgba(255, 255, 255, 0.075);
-  -webkit-mask: url("assets/mark.png") center / contain no-repeat;
-  mask: url("assets/mark.png") center / contain no-repeat;
+  -webkit-mask: url("/assets/mark.png") center / contain no-repeat;
+  mask: url("/assets/mark.png") center / contain no-repeat;
   transform: translate(-50%, -52%) rotate(-7deg);
   pointer-events: none;
 }
@@ -1735,6 +1736,100 @@ html:not(.js) .meter-stops {
 
   .work-tags li:not(:last-child)::after {
     margin-left: 0.4rem;
+  }
+}
+
+/* ---------- 404 / not found sheet ---------- */
+.notfound {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: clamp(1.1rem, 2.6vw, 2rem) clamp(1rem, 2vw, 1.5rem);
+  background:
+    radial-gradient(95% 80% at 50% 8%, rgba(93, 135, 98, 0.72) 0%, rgba(71, 112, 76, 0) 64%),
+    radial-gradient(70% 65% at 96% 100%, rgba(13, 35, 22, 0.42) 0%, rgba(13, 35, 22, 0) 70%),
+    var(--green);
+  color: var(--white);
+  --focus: #ffffff;
+  --rule: rgba(255, 255, 255, 0.3);
+}
+
+.notfound::before {
+  opacity: 0.84;
+}
+
+.notfound-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-block: clamp(2.5rem, 7vw, 6rem);
+}
+
+.notfound-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-bottom: clamp(2.25rem, 6vw, 4.75rem);
+}
+
+.notfound-brand img {
+  width: auto;
+  height: 1.7rem;
+}
+
+.notfound-title {
+  max-width: 14em;
+  margin-top: clamp(1.3rem, 3vw, 2.1rem);
+  font-size: clamp(2.8rem, 8vw, 7rem);
+  font-weight: 800;
+  line-height: 0.93;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.notfound-title em {
+  color: var(--green-pale);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.notfound-text {
+  max-width: 46ch;
+  margin-top: clamp(1.4rem, 3vw, 2rem);
+  color: rgba(255, 255, 255, 0.93);
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.55;
+}
+
+.notfound-btn {
+  margin-top: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.notfound-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+  padding-top: 1.05rem;
+  border-top: 1px solid var(--rule);
+  color: var(--green-mist);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  font-feature-settings: "zero" 1;
+}
+
+@media (max-width: 720px) {
+  .notfound-foot {
+    justify-content: flex-start;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
   }
 }
 

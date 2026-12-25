@@ -1,0 +1,32 @@
+{
+  "name": "0less — Zero or less is what you should spend for solutions",
+  "short_name": "0less",
+  "description": "0less builds solutions for as little as zero: less cost, less ceremony, fewer moving parts, nothing wasted.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#47704c",
+  "theme_color": "#47704c",
+  "icons": [
+    {
+      "src": "/assets/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

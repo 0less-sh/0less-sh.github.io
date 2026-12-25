@@ -1,0 +1,29 @@
+---
+import { PRINCIPLES } from '../data/site';
+---
+
+<div class="manifesto">
+  <div class="section-top section-top--dark">
+    <p class="kicker mono"><span class="kicker-num">03</span><span class="kicker-slash" aria-hidden="true"></span>Manifesto</p>
+    <p class="section-note mono">The short version</p>
+  </div>
+
+  <h2 id="manifesto-title" class="manifesto-title">The best solution is the one with <em>nothing left to remove.</em></h2>
+
+  <div class="manifesto-intro">
+    <p class="manifesto-lead">0less approaches every problem from one idea: the cost of a solution should be less, or even zero. Less money, less time, fewer moving parts.</p>
+    <p class="manifesto-body">It shows up across the work: a DAG is plain data, state is a plain object, visual editing is a Web Component. Small, typed pieces that cost little to build, little to run, and little to replace when things change.</p>
+  </div>
+
+  <ol class="principles">
+    {
+      PRINCIPLES.map((principle) => (
+        <li class="principle">
+          <span class="principle-num mono" aria-hidden="true">{principle.num}</span>
+          <h3 class="principle-title">{principle.title}</h3>
+          <p class="principle-text">{principle.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+</div>

@@ -5,75 +5,100 @@ Source and live site for the **0less** org: [**https://0less-sh.github.io/**](ht
 > **Zero or less is what you should spend for solutions.**
 
 0less approaches every problem from one idea: the cost of a solution should be less, or even zero.
-This site is a single-page, print-inspired launch sheet built around the official Øless logo:
-forest-green risograph grain, a slashed-arrow motif, an editorial index of the three projects
+This site is a single-page, print-inspired launch sheet built around the official Øless logo —
+forest-green risograph grain, slashed section cuts, an editorial index of the three projects
 ([badag](https://github.com/0less-sh/badag), [cffn](https://github.com/0less-sh/cffn) and
 [raurus](https://github.com/0less-sh/raurus)), and a small interactive **spend meter** that ticks
-`MORE → ZERO → LESS`.
+`MORE → ZERO → LESS`. There is also an on-brand `404.html`.
 
-## Preview locally
+Built with **Astro** (static output, zero UI framework) and served as plain static files from the
+repository root — no runtime build, no server, no trackers, no external requests.
 
-No build step, no dependencies. Serve the repo root:
+## Commands
 
-```sh
-python3 -m http.server 4173
-# open http://127.0.0.1:4173/
-```
-
-A local server (rather than opening `index.html` via `file://`) is needed so the self-hosted fonts load.
-
-## Deploy
-
-GitHub Pages is enabled on this repo as a **legacy build from `main` / root**, with HTTPS enforced.
-The site is plain HTML, CSS and vanilla JS living at the repo root, so pushing to `main` is the deploy:
+Requires Node.js `>=22.23.4`.
 
 ```sh
-git push origin HEAD:main
+npm install       # install Astro + sitemap integration (dev/build only)
+npm run dev       # local dev server at http://localhost:4321/
+npm run build     # astro build -> dist/, then publish static output to the repo root
+npm run preview   # preview the dist/ build
+npm run check     # astro check (TypeScript + Astro diagnostics)
 ```
 
-Pages rebuilds automatically. Check the build:
+To preview the published files exactly as GitHub Pages serves them:
 
 ```sh
-gh api repos/0less-sh/0less-sh.github.io/pages/builds/latest
+python3 -m http.server 4173   # then open http://127.0.0.1:4173/
 ```
 
-`.nojekyll` is present so Pages serves the folder as-is (no Jekyll processing).
+## How it works
 
-## Stack
+- **Edit sources, not published files.** Change content/components in `src/`, styles in
+  `src/styles/global.css`, static assets in `public/`. Then run `npm run build`.
+- `astro build` writes the static site to `dist/`. `scripts/publish.mjs` copies the published
+  entries (`index.html`, `404.html`, `_astro/`, `assets/`, `favicon.ico`, `robots.txt`,
+  `site.webmanifest`, `sitemap-index.xml`, `sitemap-0.xml`, `.nojekyll`) to the repository root,
+  because GitHub Pages serves this repo as a **legacy build from `main` / root**.
+- Those root-level output files are committed so the site needs no runtime build and Pages
+  rebuilds automatically on every push to `main`. Source files (`src/`, `public/`, `package.json`,
+  Astro config, publish script …) are committed alongside them; `node_modules/`, `dist/` and
+  `.astro/` are git-ignored.
+- **Deploy:** push to `main` (or `git push origin HEAD:main`). Check the Pages build:
 
-- **HTML / CSS / vanilla JS** — no framework, no bundler, no runtime dependencies, no trackers, no CDN calls.
-- **Fonts** — [Inter Tight](https://fonts.google.com/specimen/Inter+Tight) and
-  [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono), self-hosted as latin-only
-  variable woff2 files under `assets/fonts/` (SIL Open Font License 1.1, license texts alongside).
-- **JS** is progressive enhancement only: everything on the page is readable, navigable and linked
-  without it. The spend meter is a native `<input type="range">` (pointer, touch and keyboard);
-  `prefers-reduced-motion` turns off the squeegee reveal, grain flicker and transitions.
+  ```sh
+  gh api repos/0less-sh/0less-sh.github.io/pages/builds/latest
+  ```
 
-## Files
+## Structure
 
 ```
-index.html            the page (semantic HTML, complete without JS)
-styles.css            all styling
-script.js             spend meter + header/nav state
-favicon.ico           multi-size icon
-robots.txt, sitemap.xml
-.nojekyll
-assets/
-  logo.png            official 0less logo source (transparent white wordmark + grain, 1024×1024)
-  wordmark.png        transparent Øless wordmark cropped from logo.png
-  mark.png            transparent Ø mark cropped from logo.png
-  grain-light.png     screen-print speckle tile for green/ink surfaces
-  grain-paper.png     paper grain tile
-  og.png              1200×630 social card derived from the logo
-  favicon-*.png, apple-touch-icon.png
-  fonts/              Inter Tight + JetBrains Mono (woff2 + OFL texts)
+src/
+  pages/index.astro          the single-page site
+  pages/404.astro            on-brand 404 page (noindex)
+  layouts/BaseLayout.astro   document shell: full SEO head, social cards, JSON-LD, scripts
+  components/                Header, Hero, Work, SpendMeter, Manifesto, Footer, Icon
+  data/site.ts               site metadata, SEO copy, projects, meter states, principles, JSON-LD
+  scripts/main.ts            spend meter + header/nav state (progressive enhancement only)
+  styles/global.css          all styling (bundled + minified by Vite into _astro/)
+public/
+  assets/                    logo, derived wordmark/mark, grain tiles, OG card, icons, fonts
+  favicon.ico, robots.txt, site.webmanifest, .nojekyll
+scripts/publish.mjs          copies dist/ to the repo root after `astro build`
+astro.config.mjs             site URL, sitemap integration, static output
 ```
+
+Published at the repo root (generated by `npm run build`): `index.html`, `404.html`, `_astro/`,
+`assets/`, `favicon.ico`, `robots.txt`, `site.webmanifest`, `sitemap-index.xml`, `sitemap-0.xml`,
+plus `.nojekyll`.
+
+## SEO & sharing
+
+- **Titles & copy:** 59-char title, 159-char meta description, one `h1`, ordered `h2`/`h3` headings,
+  canonical URL `https://0less-sh.github.io/`, `robots` meta with `max-image-preview:large`.
+- **Structured data:** JSON-LD `@graph` with `Organization`, `WebSite`, `WebPage` and an `ItemList`
+  for the three projects (built in `src/data/site.ts`).
+- **Sitemap & robots:** `@astrojs/sitemap` generates `sitemap-index.xml` + `sitemap-0.xml`
+  (homepage only; 404 excluded) and `robots.txt` points at the sitemap index. A
+  `<link rel="sitemap">` is included in the head.
+- **Social cards:** complete Open Graph + Twitter tags with an absolute 1200×630 PNG at
+  `https://0less-sh.github.io/assets/og.png` (source: `public/assets/og.png`).
+- **Icons & PWA:** multi-size favicons (`favicon.ico`, 16/32/192 PNG), 180px Apple touch icon,
+  512px icon, 512px maskable icon and a `site.webmanifest`.
+- **404:** a custom, on-brand `404.html` with `noindex, follow` and no canonical.
+- **Performance & accessibility:** self-hosted latin-only variable fonts (preloaded, `font-display: swap`),
+  width/height on images, inlined small JS module, one hashed CSS file, Lighthouse (local, mobile):
+  Performance 97, Accessibility 100, Best Practices 100, SEO 100. Keyboard/focus states, skip
+  link, AA contrast, `prefers-reduced-motion` support and a static no-JS fallback are built in.
 
 ## Brand notes
 
-- Palette: forest green `#47704C` (from the logo), deep ink green `#0B1D13`, paper `#F3EFE2` and white.
-- Everything is derived from `assets/logo.png`; no other logos or third-party marks are used.
-- Org-level copy is about spending zero or less on solutions. Cloudflare is mentioned only as a
-  factual detail inside the **badag** and **cffn** project entries.
-- The site is static and intentionally lightweight (single page, local assets, ~250 KB of HTML/CSS/JS/fonts
-  on first load, plus images loaded as needed).
+- Palette: forest green `#47704C` (sampled from the logo), deep ink green `#0B1D13`, paper
+  `#F3EFE2`, pale sage `#D5E3CC` and white.
+- Everything is derived from `public/assets/logo.png` (the official Øless logo, transparent white
+  wordmark + grain). `wordmark.png` and `mark.png` are clean crops; favicons and OG cards are
+  composed from the logo on the brand green. No other logos or third-party marks are used.
+- Org-level copy is about spending zero or less on solutions. Cloudflare appears only as a factual
+  detail inside the **badag** and **cffn** project entries.
+- Fonts: Inter Tight and JetBrains Mono, self-hosted as latin variable woff2 subsets under
+  `public/assets/fonts/` (SIL Open Font License 1.1; license texts alongside).

@@ -1,0 +1,27 @@
+---
+// Inline slashed-arrow icon used on links and buttons.
+interface Props {
+  name: 'up-right' | 'down' | 'up';
+  class?: string;
+  size?: number;
+}
+
+const { name, class: className = 'ico', size = 12 } = Astro.props;
+
+const paths = {
+  'up-right': 'M3 11 11 3M4.5 3H11v6.5',
+  down: 'M7 2v10M2.8 7.8 7 12l4.2-4.2',
+  up: 'M7 12V2M2.8 6.2 7 2l4.2 4.2',
+} as const;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 14 14"
+  width={size}
+  height={size}
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d={paths[name]} fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"></path>
+</svg>

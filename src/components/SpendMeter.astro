@@ -1,0 +1,57 @@
+---
+import { METER_STATES } from '../data/site';
+
+// Default (no-JS) state: the middle stop, ZERO.
+const initial = METER_STATES[1]!;
+---
+
+<div class="meter" id="meter" data-meter>
+  <div class="section-top section-top--dark">
+    <p class="kicker mono"><span class="kicker-num">02</span><span class="kicker-slash" aria-hidden="true"></span>The spend meter</p>
+    <p class="section-note mono meter-hint js-only">Drag the slash <span aria-hidden="true">/</span> or use arrow keys</p>
+  </div>
+
+  <div class="meter-body">
+    <div class="meter-display">
+      <span class="meter-label mono" aria-hidden="true">You spend</span>
+      <span class="meter-word" data-meter-word>{initial.word}</span>
+      <output class="meter-output mono" for="spend" data-meter-output>{initial.out}</output>
+    </div>
+
+    <div class="meter-panel">
+      <p class="meter-desc" data-meter-desc>{initial.desc}</p>
+
+      <div class="meter-control">
+        <div class="meter-rail" aria-hidden="true">
+          <span class="meter-fill"></span>
+          <span class="meter-tick meter-tick--0"></span>
+          <span class="meter-tick meter-tick--1"></span>
+          <span class="meter-tick meter-tick--2"></span>
+          <span class="meter-knob"></span>
+        </div>
+        <input
+          class="meter-input"
+          id="spend"
+          type="range"
+          min="0"
+          max="2"
+          step="1"
+          value="1"
+          aria-label="How much to spend on a solution"
+          aria-valuetext={initial.speak}
+        />
+      </div>
+
+      <div class="meter-stops" aria-hidden="true">
+        {
+          METER_STATES.map((state, index) => (
+            <span class="meter-stop" data-meter-stop={String(index)}>
+              <b>{state.stop}</b>
+              <small class="mono">{state.stopLabel}</small>
+            </span>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</div>

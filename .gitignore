@@ -1,0 +1,11 @@
+# dependencies
+node_modules/
+
+# astro / build output (the published static files are copied to the repo root)
+.astro/
+dist/
+
+# local / OS
+.DS_Store
+*.log
+npm-debug.log*

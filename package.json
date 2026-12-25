@@ -1,0 +1,25 @@
+{
+  "name": "0less-sh.github.io",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Astro source and published static site for 0less — https://0less-sh.github.io/",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/publish.mjs",
+    "build:astro": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}
